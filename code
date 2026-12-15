@@ -1,0 +1,68 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char item[50];
+    int bio = 0, recycle = 0, special = 0;
+
+    while(1)
+    {
+        printf("\n===== WASTE SEGREGATION ASSISTANT =====");
+
+        printf("\nEnter waste item name (or exit): ");
+        scanf(" %49[^\n]", item);
+
+        if(strcmp(item, "exit") == 0)
+        {
+            break;
+        }
+
+        if(strcmp(item, "banana peel") == 0 ||
+           strcmp(item, "food waste") == 0 ||
+           strcmp(item, "leaves") == 0)
+        {
+            printf("\nCategory: Biodegradable Waste");
+            printf("\nBin: Wet Waste Bin\n");
+            bio++;
+        }
+
+        else if(strcmp(item, "plastic bottle") == 0 ||
+                strcmp(item, "newspaper") == 0 ||
+                strcmp(item, "paper") == 0 ||
+                strcmp(item, "glass bottle") == 0)
+        {
+            printf("\nCategory: Recyclable Waste");
+            printf("\nBin: Dry Waste Bin\n");
+            recycle++;
+        }
+
+        else if(strcmp(item, "battery") == 0 ||
+                strcmp(item, "broken bulb") == 0)
+        {
+            printf("\nCategory: Hazardous/Special Waste");
+            printf("\nBin: Authorized Collection Point\n");
+            special++;
+        }
+
+        else
+        {
+            printf("\nItem not found!");
+            printf("\nPlease enter another item.\n");
+        }
+    }
+
+    printf("\n===== FINAL WASTE REPORT =====");
+
+    printf("\nBiodegradable items: %d", bio);
+    printf("\nRecyclable items: %d", recycle);
+    printf("\nHazardous/Special items: %d", special);
+
+    printf("\nTotal classified items: %d",
+           bio + recycle + special);
+
+    printf("\nThank you!");
+
+    return 0;
+}
